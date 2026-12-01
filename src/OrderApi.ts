@@ -20,6 +20,7 @@ import { OrderListAllRQ } from "./rq/order/OrderListAllRQ";
 import { OrderListAllData } from "./dto/order/OrderListAllData";
 import { OrderKind } from "./dto/order/OrderKind";
 import { DocumentActionRQ } from "./rq/DocumentActionRQ";
+import { OrderAgainData } from "./dto/order/OrderAgainData";
 
 /**
  * Order API
@@ -32,6 +33,16 @@ export class OrderApi extends EntityApi {
    */
   constructor(app: IApp, api: IApi = app.api) {
     super("Order", app, api);
+  }
+
+  /**
+   * Copy order
+   * @param id Order id
+   * @param payload Payload
+   * @returns Result
+   */
+  copy(id: number, payload?: IdResultPayload) {
+    return this.api.put(`${this.flag}/Copy/${id}`, undefined, payload);
   }
 
   /**
@@ -120,6 +131,20 @@ export class OrderApi extends EntityApi {
    */
   queryAll(rq: OrderQueryRQ, payload?: IApiPayload<OrderQueryData[]>) {
     return this.queryBase(rq, payload);
+  }
+
+  /**
+   * PO again read
+   * @param id PO id
+   * @param payload Payload
+   * @returns Result
+   */
+  orderAgainRead(id: number, payload?: IApiPayload<OrderAgainData>) {
+    return this.api.get(
+      `${this.flag}/OrderAgainRead/${id}`,
+      undefined,
+      payload
+    );
   }
 
   /**
